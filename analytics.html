@@ -1,0 +1,371 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#121414",
+              "on-secondary-fixed": "#191e00",
+              "on-secondary": "#2c3400",
+              "on-tertiary": "#30302f",
+              "outline-variant": "#46483a",
+              "inverse-surface": "#e2e2e2",
+              "on-background": "#e2e2e2",
+              "tertiary-fixed-dim": "#c8c6c4",
+              "on-surface": "#e2e2e2",
+              "surface-container-low": "#1a1c1c",
+              "surface-container-highest": "#333535",
+              "secondary-container": "#454d11",
+              "tertiary-container": "#afadab",
+              "inverse-primary": "#586410",
+              "primary-fixed": "#dbeb89",
+              "on-primary-fixed-variant": "#414c00",
+              "on-tertiary-fixed-variant": "#474746",
+              "primary-fixed-dim": "#bfcf70",
+              "surface-container-high": "#282a2a",
+              "surface": "#121414",
+              "outline": "#919281",
+              "surface-container-lowest": "#0d0f0f",
+              "on-tertiary-fixed": "#1b1c1b",
+              "error-container": "#93000a",
+              "tertiary": "#cac8c7",
+              "on-secondary-container": "#b4bf76",
+              "on-primary": "#2c3400",
+              "on-error-container": "#ffdad6",
+              "on-error": "#690005",
+              "tertiary-fixed": "#e4e2e0",
+              "on-secondary-fixed-variant": "#424b0f",
+              "surface-container": "#1e2020",
+              "secondary": "#c2cd83",
+              "secondary-fixed": "#dee99c",
+              "primary-container": "#a6b55a",
+              "on-tertiary-container": "#414140",
+              "on-primary-fixed": "#191e00",
+              "surface-variant": "#333535",
+              "on-primary-container": "#3b4600",
+              "inverse-on-surface": "#2f3131",
+              "primary": "#c1d172",
+              "surface-tint": "#bfcf70",
+              "on-surface-variant": "#c7c8b5",
+              "background": "#121414",
+              "error": "#ffb4ab",
+              "secondary-fixed-dim": "#c2cd83",
+              "surface-bright": "#383939"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.5rem;
+      }
+      .glass-nav {
+        backdrop-filter: blur(24px);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-900/60 backdrop-blur-xl shadow-2xl shadow-black/50">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-lime-300 font-headline" style="">Circadian</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-lime-300 font-bold border-b-2 border-lime-300 pb-1 font-headline tracking-tight" href="#" style="">SLEEP&nbsp; ANALYSIS</a>
+<a class="text-neutral-400 font-medium hover:text-neutral-200 transition-colors font-headline tracking-tight" href="#" style="">HOME</a>
+<a class="text-neutral-400 font-medium hover:text-neutral-200 transition-colors font-headline tracking-tight" href="#" style="">DASHBOARD</a>
+<a class="text-neutral-400 font-medium hover:text-neutral-200 transition-colors font-headline tracking-tight" href="#" style="">JOURNAL</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-neutral-400 hover:text-on-surface transition-colors" data-icon="notifications" style="">notifications</button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-full font-label text-sm font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 duration-200 transition-all" style="">LOG IN</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Portrait of a modern user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJT37u7JqPONVP7HbZKoT9NWUzbRApK5wB-oiU0zzxdTEtKr274U_FKJp6SLPNjyX-MiQRtZ3f8SdaeDvqrOrtsaa3SfF5v2eGlkV2x_wGp5ku-CRTrBcDtXQO_ZMkySep9IwS4M3Ght_LQ731hZJtseL49ETCpl_ePUm1Q-hKwCNSx1RZhEhgziPU5byKRtHxVZwsGl2SvIG_lXQfedxHklZXLTOVGXw0ONXmMa9uDLhzFVlpiOefmffaLz6BRM7XeR0NX21Mke8B" style="">
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-8 max-w-screen-2xl mx-auto space-y-20">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<p class="text-primary font-headline font-bold tracking-widest uppercase text-xs" style="">Biometric Intelligence</p>
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter text-on-surface" style="">Sleep Analysis</h1>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-2 rounded-full px-6 py-3">
+<span class="text-neutral-400 text-sm font-medium" style="">Reporting period:</span>
+<select class="bg-transparent border-none text-on-surface font-bold text-sm focus:ring-0 cursor-pointer">
+<option>Last 30 Days</option>
+<option>Last 3 Months</option>
+<option>Year to Date</option>
+</select>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="calendar_today" style="">calendar_today</span>
+</div>
+</header>
+<!-- Bento Grid: Main Metrics -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Heatmap Calendar (Lg 5) -->
+<div class="lg:col-span-5 bg-surface-container rounded-xl p-8 flex flex-col justify-between">
+<div>
+<h3 class="font-headline text-xl font-bold mb-6" style="">Monthly Heatmap</h3>
+<div class="calendar-grid">
+<!-- Simplified Heatmap Rep: 31 days -->
+<div class="aspect-square bg-surface-container-highest rounded-lg opacity-20"></div>
+<div class="aspect-square bg-surface-container-highest rounded-lg opacity-30"></div>
+<div class="aspect-square bg-primary/20 rounded-lg"></div>
+<div class="aspect-square bg-primary/40 rounded-lg"></div>
+<div class="aspect-square bg-primary/60 rounded-lg"></div>
+<div class="aspect-square bg-primary/80 rounded-lg"></div>
+<div class="aspect-square bg-primary rounded-lg"></div>
+<!-- Row 2 -->
+<div class="aspect-square bg-primary/90 rounded-lg"></div>
+<div class="aspect-square bg-primary/40 rounded-lg"></div>
+<div class="aspect-square bg-primary/50 rounded-lg"></div>
+<div class="aspect-square bg-primary/20 rounded-lg"></div>
+<div class="aspect-square bg-primary/70 rounded-lg"></div>
+<div class="aspect-square bg-primary/30 rounded-lg"></div>
+<div class="aspect-square bg-primary/10 rounded-lg"></div>
+<!-- Row 3 -->
+<div class="aspect-square bg-primary/80 rounded-lg"></div>
+<div class="aspect-square bg-primary rounded-lg"></div>
+<div class="aspect-square bg-primary/60 rounded-lg"></div>
+<div class="aspect-square bg-primary/50 rounded-lg"></div>
+<div class="aspect-square bg-primary/40 rounded-lg"></div>
+<div class="aspect-square bg-primary/30 rounded-lg"></div>
+<div class="aspect-square bg-primary/90 rounded-lg"></div>
+<!-- Row 4 -->
+<div class="aspect-square bg-primary/70 rounded-lg"></div>
+<div class="aspect-square bg-primary/80 rounded-lg"></div>
+<div class="aspect-square bg-primary/40 rounded-lg"></div>
+<div class="aspect-square bg-primary/60 rounded-lg"></div>
+<div class="aspect-square bg-primary/20 rounded-lg"></div>
+<div class="aspect-square bg-primary/10 rounded-lg"></div>
+<div class="aspect-square bg-primary/50 rounded-lg"></div>
+<!-- Row 5 -->
+<div class="aspect-square bg-primary/60 rounded-lg"></div>
+<div class="aspect-square bg-primary/80 rounded-lg"></div>
+<div class="aspect-square bg-primary/90 rounded-lg"></div>
+</div>
+</div>
+<div class="mt-8 flex justify-between items-center text-[10px] uppercase tracking-widest text-neutral-500 font-bold">
+<span class="" style="">Restless</span>
+<div class="flex gap-1">
+<div class="w-3 h-3 rounded-sm bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-sm bg-primary/20"></div>
+<div class="w-3 h-3 rounded-sm bg-primary/50"></div>
+<div class="w-3 h-3 rounded-sm bg-primary/80"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+</div>
+<span class="" style="">Optimized</span>
+</div>
+</div>
+<!-- Trend Chart (Lg 7) -->
+<div class="lg:col-span-7 bg-surface-container rounded-xl p-8 relative overflow-hidden">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="font-headline text-xl font-bold" style="">Sleep Continuity</h3>
+<p class="text-neutral-500 text-sm" style="">30-day area correlation</p>
+</div>
+<div class="flex gap-6">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-neutral-300" style="">Total Duration</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full border border-secondary border-dashed"></div>
+<span class="text-xs font-medium text-neutral-300" style="">REM Stage</span>
+</div>
+</div>
+</div>
+<!-- Mock Chart Area -->
+<div class="h-64 flex items-end justify-between gap-1">
+<!-- Bars/Lines visualization placeholder -->
+<div class="flex-1 bg-primary/10 h-[60%] rounded-t-sm relative">
+<div class="absolute bottom-0 w-full h-[30%] border-t-2 border-dashed border-secondary"></div>
+</div>
+<div class="flex-1 bg-primary/20 h-[75%] rounded-t-sm relative">
+<div class="absolute bottom-0 w-full h-[40%] border-t-2 border-dashed border-secondary"></div>
+</div>
+<div class="flex-1 bg-primary/15 h-[55%] rounded-t-sm relative">
+<div class="absolute bottom-0 w-full h-[25%] border-t-2 border-dashed border-secondary"></div>
+</div>
+<div class="flex-1 bg-primary/30 h-[85%] rounded-t-sm relative">
+<div class="absolute bottom-0 w-full h-[50%] border-t-2 border-dashed border-secondary"></div>
+</div>
+<div class="flex-1 bg-primary/40 h-[95%] rounded-t-sm relative">
+<div class="absolute bottom-0 w-full h-[60%] border-t-2 border-dashed border-secondary"></div>
+</div>
+<div class="flex-1 bg-primary/25 h-[70%] rounded-t-sm relative">
+<div class="absolute bottom-0 w-full h-[35%] border-t-2 border-dashed border-secondary"></div>
+</div>
+<div class="flex-1 bg-primary/35 h-[80%] rounded-t-sm relative">
+<div class="absolute bottom-0 w-full h-[45%] border-t-2 border-dashed border-secondary"></div>
+</div>
+<!-- Repeated pattern -->
+<div class="flex-1 bg-primary/10 h-[60%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/20 h-[75%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/15 h-[55%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/30 h-[85%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/40 h-[95%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/25 h-[70%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/35 h-[80%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/30 h-[85%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/40 h-[95%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/25 h-[70%] rounded-t-sm relative"></div>
+<div class="flex-1 bg-primary/35 h-[80%] rounded-t-sm relative"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] text-neutral-600 font-bold tracking-widest uppercase">
+<span class="" style="">Oct 01</span>
+<span class="" style="">Oct 15</span>
+<span class="" style="">Oct 30</span>
+</div>
+</div>
+</section>
+<!-- Mid Section: Distribution & Insights -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Stage Distribution Donut -->
+<div class="bg-surface-container rounded-xl p-8 flex flex-col items-center">
+<h3 class="font-headline text-xl font-bold self-start mb-8" style="">Stage Distribution</h3>
+<div class="relative w-56 h-56 flex items-center justify-center">
+<!-- SVG Donut Chart Mockup -->
+<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#333535" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#c1d172" stroke-dasharray="138 251" stroke-dashoffset="0" stroke-width="12"></circle> <!-- Deep 22% -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#a6b55a" stroke-dasharray="113 251" stroke-dashoffset="-138" stroke-width="12"></circle> <!-- REM 18% -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#586410" stroke-dasharray="327 251" stroke-dashoffset="-251" stroke-width="12"></circle> <!-- Light 52% -->
+</svg>
+<div class="absolute text-center">
+<p class="text-neutral-400 text-[10px] uppercase font-bold tracking-widest" style="">Avg. Score</p>
+<p class="text-4xl font-headline font-black text-primary" style="">81</p>
+</div>
+</div>
+<div class="w-full mt-8 grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-xs text-neutral-300" style="">Deep (22%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="text-xs text-neutral-300" style="">REM (18%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-[#586410]"></div>
+<span class="text-xs text-neutral-300" style="">Light (52%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+<span class="text-xs text-neutral-300" style="">Awake (8%)</span>
+</div>
+</div>
+</div>
+<!-- Insights Strip / Cards (Lg 2/3) -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Summary Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl space-y-2">
+<p class="text-[10px] text-primary uppercase font-bold tracking-widest" style="">Best Sleep Day</p>
+<p class="text-2xl font-headline font-bold" style="">Oct 14</p>
+<p class="text-xs text-neutral-500" style="">Score: 94 • 8h 12m</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-2">
+<p class="text-[10px] text-error uppercase font-bold tracking-widest" style="">Worst Night</p>
+<p class="text-2xl font-headline font-bold" style="">Oct 21</p>
+<p class="text-xs text-neutral-500" style="">Score: 52 • 4h 05m</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-2">
+<p class="text-[10px] text-neutral-400 uppercase font-bold tracking-widest" style="">Month Avg.</p>
+<p class="text-2xl font-headline font-bold" style="">7h 44m</p>
+<p class="text-xs text-neutral-500" style="">+12% vs Prev. Month</p>
+</div>
+</div>
+<!-- Correlations -->
+<div class="bg-surface-container rounded-xl p-8 space-y-6">
+<h3 class="font-headline text-xl font-bold" style="">Behavioral Correlations</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-highest/30 rounded-lg group hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="fitness_center" style="">fitness_center</span>
+</div>
+<div>
+<p class="text-sm font-bold" style="">Activity vs Quality</p>
+<p class="text-xs text-neutral-400" style="">High strain days result in +14% Deep Sleep.</p>
+</div>
+</div>
+<span class="text-primary font-bold text-sm" style="">+Strongly Pos.</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-highest/30 rounded-lg group hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-neutral-400">
+<span class="material-symbols-outlined" data-icon="phone_iphone" style="">phone_iphone</span>
+</div>
+<div>
+<p class="text-sm font-bold" style="">Screen Time</p>
+<p class="text-xs text-neutral-400" style="">Late screen use delayed REM onset by 22 min.</p>
+</div>
+</div>
+<span class="text-error font-bold text-sm" style="">-Negative</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-highest/30 rounded-lg group hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-neutral-400">
+<span class="material-symbols-outlined" data-icon="coffee" style="">coffee</span>
+</div>
+<div>
+<p class="text-sm font-bold" style="">Caffeine Cutoff</p>
+<p class="text-xs text-neutral-400" style="">Intake after 2 PM reduced efficiency by 8%.</p>
+</div>
+</div>
+<span class="text-neutral-400 font-bold text-sm" style="">Moderate</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Export Section -->
+<section class="w-full">
+<button class="w-full py-10 rounded-xl bg-gradient-to-r from-primary to-primary-container group relative overflow-hidden transition-transform active:scale-[0.99]" style="">
+<div class="relative z-10 flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-primary mb-4 group-hover:scale-110 transition-transform" data-icon="picture_as_pdf" style="">picture_as_pdf</span>
+<h2 class="text-3xl font-headline font-black text-on-primary tracking-tighter" style="">Download PDF Sleep Report</h2>
+<p class="text-on-primary/70 text-sm font-medium mt-2" style="">Comprehensive data analysis for medical consultation</p>
+</div>
+<!-- Abstract Glow Overlay -->
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</section>
+</main>
+<!-- Minimalist Footer Shell -->
+<footer class="bg-neutral-950 w-full py-12 px-8 mt-20">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-screen-2xl mx-auto">
+<div class="font-['Manrope'] font-black text-neutral-100 text-xl" style="">Circadian Precision</div>
+<div class="flex gap-8">
+<a class="text-neutral-500 hover:text-lime-300 transition-colors font-['Inter'] text-xs tracking-wide uppercase" href="#" style="">Privacy Policy</a>
+<a class="text-neutral-500 hover:text-lime-300 transition-colors font-['Inter'] text-xs tracking-wide uppercase" href="#" style="">Terms of Service</a>
+<a class="text-neutral-500 hover:text-lime-300 transition-colors font-['Inter'] text-xs tracking-wide uppercase" href="#" style="">Scientific Methodology</a>
+</div>
+<p class="text-neutral-500 font-['Inter'] text-xs tracking-wide uppercase" style="">© 2024 Circadian Precision. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

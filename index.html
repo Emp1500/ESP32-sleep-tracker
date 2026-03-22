@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Sleep Tracker Device | Dashboard</title>
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#121414",
+            "on-background": "#e2e2e2",
+            "surface": "#121414",
+            "surface-dim": "#121414",
+            "surface-bright": "#383939",
+            "surface-container-lowest": "#0d0f0f",
+            "surface-container-low": "#1a1c1c",
+            "surface-container": "#1e2020",
+            "surface-container-high": "#282a2a",
+            "surface-container-highest": "#333535",
+            "on-surface": "#e2e2e2",
+            "on-surface-variant": "#c7c8b5",
+            "primary": "#c1d172",
+            "on-primary": "#2c3400",
+            "primary-container": "#a6b55a",
+            "on-primary-container": "#3b4600",
+            "secondary": "#c2cd83",
+            "secondary-container": "#454d11",
+            "on-secondary-container": "#b4bf76",
+            "error": "#ffb4ab",
+            "outline": "#919281",
+            "outline-variant": "#46483a",
+            "on-error": "#690005"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "xl": "1.5rem", "full": "9999px" },
+          animation: {
+            'spin-slow': 'spin 15s linear infinite',
+          }
+        },
+      },
+    }
+  </script>
+  
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass-nav { background-color: rgba(51, 53, 53, 0.6); backdrop-filter: blur(24px); }
+    .gradient-primary { background: linear-gradient(135deg, #c1d172 0%, #a6b55a 100%); }
+    .text-display-lg { font-size: 3.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+    html { scroll-behavior: smooth; }
+    main { animation: fadeIn 0.4s ease-out forwards; }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+
+  <!-- Sticky Navbar -->
+  <nav class="sticky top-0 w-full z-50 glass-nav shadow-[0_20px_40px_rgba(13,15,15,0.4)]">
+    <div class="flex justify-between items-center px-8 py-5 w-full max-w-[1920px] mx-auto">
+      <div class="text-2xl font-bold tracking-tighter text-white font-headline">Sleep Tracker Device</div>
+      <div class="hidden md:flex items-center space-x-6">
+        <a class="nav-link pt-1 pb-1 text-[#c1d172] font-semibold border-b-2 border-[#c1d172] font-body text-sm" href="#home" data-target="home">HOME</a>
+        <a class="nav-link pt-1 pb-1 text-[#b4bf76] opacity-70 hover:opacity-100 transition-all font-body text-sm font-semibold border-b-2 border-transparent" href="#dashboard" data-target="dashboard">DASHBOARD</a>
+        <a class="nav-link pt-1 pb-1 text-[#b4bf76] opacity-70 hover:opacity-100 transition-all font-body text-sm font-semibold border-b-2 border-transparent" href="#analysis" data-target="analysis">SLEEP ANALYSIS</a>
+        <a class="nav-link pt-1 pb-1 text-[#b4bf76] opacity-70 hover:opacity-100 transition-all font-body text-sm font-semibold border-b-2 border-transparent" href="#paralysis" data-target="paralysis">SLEEP PARALYSIS</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/40 p-2 rounded-full transition-all">notifications</button>
+        <button class="gradient-primary text-on-primary font-headline px-6 py-2.5 rounded-full text-sm font-bold tracking-tight active:scale-95 transition-transform">LOG IN</button>
+        <div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden hidden sm:block">
+            <!-- Simulated User Avatar -->
+            <div class="w-full h-full bg-gradient-to-tr from-primary to-surface-container-highest flex items-center justify-center font-bold text-on-primary">AL</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME SECTION -->
+  <main id="home" class="max-w-[1440px] mx-auto px-8 pt-20 pb-32 min-h-screen" style="display: block;">
+    <section class="flex flex-col md:flex-row justify-between items-center gap-12 pt-20">
+      <div class="font-headline space-y-6 max-w-xl">
+        <h1 class="text-7xl md:text-[5.5rem] font-extrabold text-white tracking-tighter" style="line-height: 1.05;">Decode Your Neural Rhythms</h1>
+        <p class="text-on-surface-variant text-xl">Advanced somatic intelligence wrapped in a high-end, editorial design experience.</p>
+        <div class="flex flex-col sm:flex-row gap-4 pt-6">
+          <button onclick="document.querySelector('[data-target=\'dashboard\']').click()" class="gradient-primary text-on-primary px-8 py-4 rounded-full font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all w-fit">Start Tracking</button>
+          <a href="#about-science" class="px-8 py-4 rounded-full text-white font-bold uppercase tracking-wider border border-surface-container-highest hover:bg-surface-container-low transition-colors w-fit text-center">Explore the Science</a>
+        </div>
+      </div>
+      <!-- SVG Hero Graphic -->
+      <div class="relative w-[400px] h-[400px] md:w-[500px] md:h-[500px]">
+        <div class="absolute inset-0 rounded-full bg-primary/20 blur-3xl mix-blend-screen opacity-50"></div>
+        <div class="absolute inset-10 rounded-full border border-primary/30"></div>
+        <div class="absolute inset-20 rounded-full border-2 border-dashed border-primary/50 animate-spin-slow"></div>
+        <div class="absolute inset-32 rounded-full border border-primary/40"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-48 h-48 rounded-full gradient-primary shadow-[0_0_100px_rgba(193,209,114,0.4)] opacity-80 mix-blend-screen mix-blend-lighten blur-sm animate-pulse"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SCIENCE SECTION -->
+    <section id="about-science" class="pt-32 pb-16 scroll-mt-20">
+      <div class="border-t border-surface-container-high pt-16">
+        <div class="flex items-center gap-3 mb-8">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <p class="text-primary font-headline font-bold tracking-widest uppercase text-xs">Medical Documentation</p>
+        </div>
+        
+        <h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tighter text-white mb-12">The Biological Mechanics of Rest & Paralysis</h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <!-- Sleep Science -->
+            <div class="space-y-6">
+                <h3 class="text-2xl font-headline font-bold text-white border-b border-surface-container-high pb-4">Neuroanatomy of the Sleep Cycle</h3>
+                <p class="text-on-surface-variant leading-relaxed text-sm">Sleep is an active neurological process governed by the circadian pacemaker (the suprachiasmatic nucleus) and homeostatic drive. It is divided into distinct phases: NREM (N1, N2, N3) and REM (Rapid Eye Movement). Deep NREM sleep (Slow-Wave Sleep) is essential for physical restoration, hormone regulation, and somatic tissue repair. REM sleep, characterized by heightened sympathetic nervous activity and complete skeletal muscle atonia, is critical for memory consolidation and emotional regulation.</p>
+                <div class="bg-surface-container p-6 rounded-lg text-xs leading-relaxed text-[#919281]">
+                    <strong class="text-white mb-2 block">Medical References:</strong>
+                    1. Walker, M. P. (2009). The role of sleep in cognition and emotion.<br>
+                    2. Scammell, T. E., et al. (2017). Cellular and molecular mechanisms of sleep.
+                </div>
+            </div>
+
+            <!-- Paralysis Science -->
+            <div class="space-y-6">
+                <h3 class="text-2xl font-headline font-bold text-error border-b border-error/30 pb-4">The Pathology of Sleep Paralysis</h3>
+                <p class="text-on-surface-variant leading-relaxed text-sm">Sleep paralysis (SP) is an explicitly benign parasomnia occurring immediately at sleep onset (hypnagogic) or upon awakening (hypnopompic). It manifests due to the asynchronous termination of REM states. While the cerebral cortex regains full waking consciousness, the locus coeruleus and raphe nuclei fail to instantly lift the pontine-induced GABAergic and glycinergic motor inhibition (REM atonia), resulting in transient somatic paralysis.</p>
+                <p class="text-on-surface-variant leading-relaxed text-sm mt-3">The accompanying sensations of chest pressure and hypnagogic hallucinations are the direct result of a hyperactive amygdala misinterpreting the physical immobility and irregular autonomic breathing patterns (which are normal during REM) as impending suffocation or threat.</p>
+                <div class="bg-surface-container p-6 rounded-lg text-xs leading-relaxed text-[#919281]">
+                    <strong class="text-white mb-2 block">Medical References:</strong>
+                    3. Denis, D., et al. (2018). A systematic review of variables associated with sleep paralysis.<br>
+                    4. Cheyne, J. A. (2001). The ominous numinous: Sensed presence and 'other' hallucinations.
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DASHBOARD SECTION -->
+  <main id="dashboard" class="max-w-[1440px] mx-auto px-8 pt-20 pb-32 space-y-20" style="display: none;">
+    <section class="flex flex-col md:flex-row justify-between items-end gap-12">
+      <div class="max-w-2xl">
+        <span class="text-primary font-label text-sm uppercase tracking-[0.2em] mb-4 block font-medium">Monday, June 24</span>
+        <h1 class="text-display-lg font-headline text-white font-extrabold">Good Morning, Alex</h1>
+        <p class="text-on-surface-variant text-lg mt-6 max-w-lg leading-relaxed">Your recovery is optimal today. A consistent 7.5-hour cycle has boosted your focus readiness by 14%.</p>
+      </div>
+      <div class="relative w-64 h-64 flex items-center justify-center">
+        <svg class="absolute inset-0 w-full h-full -rotate-90">
+          <circle class="text-surface-container-low" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="12"></circle>
+          <circle class="drop-shadow-[0_0_15px_rgba(193,209,114,0.4)] transition-all duration-1000 ease-out" cx="128" cy="128" fill="transparent" r="110" stroke="#c1d172" stroke-dasharray="691" stroke-dashoffset="110" stroke-linecap="round" stroke-width="16"></circle>
+        </svg>
+        <div class="text-center z-10">
+          <span class="text-6xl font-headline font-extrabold text-white block">84</span>
+          <span class="text-on-surface-variant text-xs uppercase tracking-widest font-semibold">Sleep Score</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-surface-container p-8 rounded-xl flex flex-col justify-between h-48 group hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="text-on-surface-variant text-sm font-medium tracking-tight">Total Sleep</span>
+        <div><div class="text-3xl font-headline font-bold text-white mb-1">7h 42m</div><div class="flex items-center text-primary text-xs font-semibold"><span class="material-symbols-outlined text-sm mr-1">trending_up</span> +12m vs avg</div></div>
+      </div>
+      <div class="bg-surface-container p-8 rounded-xl flex flex-col justify-between h-48 group hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="text-on-surface-variant text-sm font-medium tracking-tight">Deep Sleep</span>
+        <div><div class="text-3xl font-headline font-bold text-white mb-1">22%</div><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider">Optimal</span></div>
+      </div>
+      <div class="bg-surface-container p-8 rounded-xl flex flex-col justify-between h-48 group hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="text-on-surface-variant text-sm font-medium tracking-tight">REM Sleep</span>
+        <div><div class="text-3xl font-headline font-bold text-white mb-1">18%</div><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider">Restorative</span></div>
+      </div>
+      <div class="bg-surface-container p-8 rounded-xl flex flex-col justify-between h-48 group hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="text-on-surface-variant text-sm font-medium tracking-tight">Sleep Efficiency</span>
+        <div><div class="text-3xl font-headline font-bold text-white mb-1">91%</div><div class="flex items-center text-primary text-xs font-semibold"><span class="material-symbols-outlined text-sm mr-1">check_circle</span> Excellent</div></div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 bg-surface-container-low p-10 rounded-xl">
+        <div class="flex justify-between items-start mb-12">
+          <div><h3 class="text-2xl font-headline font-bold text-white">Weekly Sleep Trend</h3><p class="text-on-surface-variant text-sm mt-1">Consistency analysis over 7 days</p></div>
+        </div>
+        <div class="h-64 flex items-end justify-between space-x-2">
+          <div class="flex-1 flex flex-col items-center gap-4"><div class="w-full bg-surface-container rounded-t-lg h-[60%] hover:bg-surface-container-highest transition-colors cursor-pointer"></div><span class="text-xs text-on-surface-variant">Mon</span></div>
+          <div class="flex-1 flex flex-col items-center gap-4"><div class="w-full bg-surface-container rounded-t-lg h-[75%] hover:bg-surface-container-highest transition-colors cursor-pointer"></div><span class="text-xs text-on-surface-variant">Tue</span></div>
+          <div class="flex-1 flex flex-col items-center gap-4"><div class="w-full bg-surface-container rounded-t-lg h-[65%] hover:bg-surface-container-highest transition-colors cursor-pointer"></div><span class="text-xs text-on-surface-variant">Wed</span></div>
+          <div class="flex-1 flex flex-col items-center gap-4"><div class="w-full bg-surface-container rounded-t-lg h-[85%] hover:bg-surface-container-highest transition-colors cursor-pointer"></div><span class="text-xs text-on-surface-variant">Thu</span></div>
+          <div class="flex-1 flex flex-col items-center gap-4"><div class="w-full bg-surface-container rounded-t-lg h-[70%] hover:bg-surface-container-highest transition-colors cursor-pointer"></div><span class="text-xs text-on-surface-variant">Fri</span></div>
+          <div class="flex-1 flex flex-col items-center gap-4"><div class="w-full bg-surface-container rounded-t-lg h-[90%] hover:bg-surface-container-highest transition-colors cursor-pointer"></div><span class="text-xs text-on-surface-variant">Sat</span></div>
+          <div class="flex-1 flex flex-col items-center gap-4"><div class="w-full gradient-primary rounded-t-lg h-[95%] shadow-[0_0_20px_rgba(193,209,114,0.3)]"></div><span class="text-primary font-bold text-xs">Sun</span></div>
+        </div>
+      </div>
+      <div class="bg-surface-container p-10 rounded-xl border border-outline-variant/10 flex flex-col">
+        <div class="flex justify-between items-center mb-10"><h3 class="text-xl font-headline font-bold text-white">Smart Alarm</h3><span class="material-symbols-outlined text-primary">alarm</span></div>
+        <div class="flex-grow flex flex-col justify-center text-center">
+          <span class="text-on-surface-variant text-sm uppercase tracking-widest font-semibold mb-2">Set for Tomorrow</span>
+          <div class="text-6xl font-headline font-extrabold text-white mb-6">6:30 <span class="text-2xl font-medium">AM</span></div>
+          <div class="bg-surface-container-low p-6 rounded-xl space-y-4">
+            <div class="flex justify-between items-center"><span class="text-xs text-on-surface-variant">Wake Window</span><span class="text-xs text-white font-semibold">6:15 - 6:45 AM</span></div>
+            <div class="flex justify-between items-center"><span class="text-xs text-on-surface-variant">Est. Quality</span><span class="text-xs text-primary font-semibold">High (88%)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ANALYSIS SECTION -->
+  <main id="analysis" class="max-w-[1440px] mx-auto px-8 pt-20 pb-32 space-y-20 min-h-screen" style="display: none;">
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2">
+        <p class="text-primary font-headline font-bold tracking-widest uppercase text-xs">Biometric Intelligence</p>
+        <h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter text-on-surface">Sleep Analysis</h1>
+      </div>
+      <div class="flex items-center gap-4 bg-surface-container-low p-2 rounded-full px-6 py-3">
+        <span class="text-neutral-400 text-sm font-medium cursor-pointer flex items-center gap-2">Reporting period: <strong class="text-on-surface">Last 30 Days</strong> <span class="material-symbols-outlined text-primary text-xl">calendar_today</span></span>
+      </div>
+    </header>
+    
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 bg-surface-container rounded-xl p-8 flex flex-col justify-between">
+        <h3 class="font-headline text-xl font-bold mb-6">Monthly Heatmap</h3>
+        <div class="calendar-grid">
+          <!-- First couple rows simulated dataset -->
+          <div class="aspect-square bg-surface-container-highest rounded-lg opacity-20"></div><div class="aspect-square bg-surface-container-highest rounded-lg opacity-30"></div>
+          <div class="aspect-square bg-primary/20 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/40 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/60 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/80 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary rounded-lg shadow-[0_0_10px_rgba(193,209,114,0.4)] cursor-pointer"></div>
+          <div class="aspect-square bg-primary/90 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/40 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/50 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/20 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/70 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/30 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/10 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/80 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary rounded-lg shadow-[0_0_10px_rgba(193,209,114,0.4)] cursor-pointer"></div>
+          <div class="aspect-square bg-primary/60 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/50 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/40 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/30 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/90 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/70 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/80 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/40 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/60 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/20 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/10 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/50 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+          <div class="aspect-square bg-primary/20 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/40 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div><div class="aspect-square bg-primary/70 rounded-lg hover:bg-primary transition-colors cursor-pointer"></div>
+        </div>
+      </div>
+      
+      <div class="lg:col-span-7 bg-surface-container rounded-xl p-8 relative">
+        <div class="flex justify-between items-start mb-12">
+          <div><h3 class="font-headline text-xl font-bold">Sleep Continuity</h3><p class="text-on-surface-variant text-sm mt-1">30-day area correlation</p></div>
+        </div>
+        <div class="h-64 flex items-end justify-between gap-1 overflow-hidden">
+          <div class="flex-1 bg-primary/10 h-[60%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[30%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/20 h-[75%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[40%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/15 h-[55%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[25%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/30 h-[85%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[50%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/40 h-[95%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[60%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/25 h-[70%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[35%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/35 h-[80%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[45%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/10 h-[50%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[20%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/20 h-[65%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[35%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/15 h-[55%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[25%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/30 h-[75%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[40%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/40 h-[85%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[50%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/50 h-[95%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[60%] border-t-2 border-dashed border-secondary"></div></div>
+          <div class="flex-1 bg-primary/35 h-[70%] rounded-t-sm relative hover:bg-primary/50 transition-colors"><div class="absolute bottom-0 w-full h-[40%] border-t-2 border-dashed border-secondary"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Distribution & Insights -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="bg-surface-container rounded-xl p-8 flex flex-col items-center">
+        <h3 class="font-headline text-xl font-bold self-start mb-8">Stage Distribution</h3>
+        <div class="relative w-56 h-56 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" fill="transparent" r="40" stroke="#333535" stroke-width="12"></circle>
+            <circle cx="50" cy="50" fill="transparent" r="40" stroke="#c1d172" stroke-dasharray="138 251" stroke-dashoffset="0" stroke-width="12"></circle>
+            <circle cx="50" cy="50" fill="transparent" r="40" stroke="#a6b55a" stroke-dasharray="113 251" stroke-dashoffset="-138" stroke-width="12"></circle>
+          </svg>
+          <div class="absolute text-center"><p class="text-4xl font-headline font-black text-primary">81</p><p class="text-on-surface-variant text-[10px] uppercase font-bold tracking-widest mt-1">Avg Score</p></div>
+        </div>
+      </div>
+      
+      <div class="lg:col-span-2 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-low p-6 rounded-xl space-y-2 border-l-4 border-primary"><p class="text-[10px] text-primary uppercase font-bold tracking-widest">Best Sleep Day</p><p class="text-2xl font-headline font-bold">Oct 14</p></div>
+          <div class="bg-surface-container-low p-6 rounded-xl space-y-2 border-l-4 border-error"><p class="text-[10px] text-error uppercase font-bold tracking-widest">Worst Night</p><p class="text-2xl font-headline font-bold">Oct 21</p></div>
+          <div class="bg-surface-container-low p-6 rounded-xl space-y-2 border-l-4 border-on-surface-variant"><p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Month Avg.</p><p class="text-2xl font-headline font-bold">7h 44m</p></div>
+        </div>
+        
+        <!-- Correlation -->
+        <div class="bg-surface-container rounded-xl p-8 space-y-6">
+          <h3 class="font-headline text-xl font-bold">Behavioral Correlations</h3>
+          <div class="flex items-center justify-between p-4 bg-surface-container-highest/30 rounded-lg">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container"><span class="material-symbols-outlined">fitness_center</span></div>
+              <div><p class="text-sm font-bold">Activity vs Quality</p><p class="text-xs text-on-surface-variant">High strain days result in +14% Deep Sleep.</p></div>
+            </div>
+            <span class="text-primary font-bold text-sm">+Strongly Pos.</span>
+          </div>
+          <div class="flex items-center justify-between p-4 bg-surface-container-highest/30 rounded-lg">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">phone_iphone</span></div>
+              <div><p class="text-sm font-bold">Screen Time</p><p class="text-xs text-on-surface-variant">Late screen use delayed REM onset by 22 min.</p></div>
+            </div>
+            <span class="text-error font-bold text-sm">-Negative</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PARALYSIS SECTION -->
+  <main id="paralysis" class="max-w-[1440px] mx-auto px-8 pt-20 pb-32 space-y-20 min-h-screen" style="display: none;">
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 mb-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse shadow-[0_0_10px_#ffb4ab]"></span>
+            <p class="text-error font-headline font-bold tracking-widest uppercase text-xs">Live ESP32 Stream</p>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter text-on-surface">Paralysis Detection</h1>
+      </div>
+    </header>
+
+    <section class="bg-surface-container rounded-xl p-8 relative overflow-hidden border border-error/20">
+      <div class="flex flex-col md:flex-row justify-between items-start mb-8 gap-4">
+        <div>
+            <h3 class="font-headline text-xl font-bold">Real-time Biometrics</h3>
+            <p class="text-on-surface-variant text-sm mt-1">Overlay of REM Atonia vs. Conscious Heart Rate</p>
+        </div>
+        <div class="flex gap-6">
+            <div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-primary"></div><span class="text-xs text-neutral-300">Movement Sensor</span></div>
+            <div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-error"></div><span class="text-xs text-neutral-300">Heart Rate Variability</span></div>
+        </div>
+      </div>
+
+      <!-- Live Graph Simulation -->
+      <div class="relative w-full h-80 bg-surface-container-highest/20 rounded-lg flex items-end px-4 border-b-2 border-l-2 border-surface-container-high overflow-hidden">
+        <!-- The Anomaly Block / Sleep Paralysis highlight -->
+        <div class="absolute top-0 bottom-0 left-[60%] w-[15%] bg-error/15 border-l border-r border-error/50 flex flex-col justify-start pt-4 items-center">
+            <span class="bg-error text-on-error px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest z-10 text-center">SP Onset<br>Detected</span>
+            <div class="w-[1px] h-full bg-error/50 mt-2"></div>
+        </div>
+
+        <!-- Simulated Line Graph Lines -->
+        <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+            <!-- Movement Line (Flatlines during the anomaly block) -->
+            <path d="M 0,250 Q 50,220 100,240 T 200,230 T 300,245 T 400,230 T 500,250 T 600,300 L 750,300 L 850,230 T 1000,240" fill="transparent" stroke="#c1d172" stroke-width="4" vector-effect="non-scaling-stroke"></path>
+            <!-- HRV Line (Spikes massively during the anomaly block) -->
+            <path d="M 0,150 Q 50,140 100,160 T 200,140 T 300,150 T 400,145 T 500,130 T 600,40 L 630,10 L 660,60 L 690,15 L 720,50 L 750,140 T 850,150 T 1000,140" fill="transparent" stroke="#ffb4ab" stroke-width="3" stroke-dasharray="5,5" vector-effect="non-scaling-stroke"></path>
+        </svg>
+
+        <!-- Time Axis -->
+        <div class="absolute bottom-1 w-full flex justify-between px-4 text-[10px] text-neutral-500 font-bold uppercase tracking-widest">
+            <span>02:15 AM</span>
+            <span>02:30 AM</span>
+            <span>02:45 AM</span>
+            <span>03:00 AM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinical Protocol Instructions -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-error/10 border border-error/30 rounded-xl p-8 space-y-6">
+        <h3 class="font-headline text-xl font-bold flex items-center gap-3"><span class="material-symbols-outlined text-error text-3xl">emergency</span> During an Episode</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-6">Sleep paralysis occurs due to a dysfunctional overlap between REM sleep atonia (muscle paralysis) and conscious wakefulness. <strong>You are physically safe, and it will rapidly pass.</strong></p>
+        <ul class="space-y-6 mt-4">
+            <li class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-error/20 flex items-center justify-center text-error font-bold flex-shrink-0 text-sm">1</div>
+                <div><p class="text-sm font-bold text-white">Focus on Micro-Movements</p><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Do not try to move your core. Instead, concentrate entirely on wiggling a single toe or finger to break the paralysis cycle.</p></div>
+            </li>
+            <li class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-error/20 flex items-center justify-center text-error font-bold flex-shrink-0 text-sm">2</div>
+                <div><p class="text-sm font-bold text-white">Relax the Chest / Breathing</p><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Chest pressure is a hallucinatory symptom of REM. Remind yourself to take slow, controlled breaths. Let the pressure wash over you.</p></div>
+            </li>
+            <li class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-error/20 flex items-center justify-center text-error font-bold flex-shrink-0 text-sm">3</div>
+                <div><p class="text-sm font-bold text-white">Acknowledge Hallucinations</p><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Visual or auditory figures are extremely common due to heightened amygdala activity alongside REM imagery. Keep your eyes closed if necessary.</p></div>
+            </li>
+        </ul>
+      </div>
+
+      <div class="bg-surface-container-low rounded-xl p-8 space-y-6">
+        <h3 class="font-headline text-xl font-bold flex items-center gap-3"><span class="material-symbols-outlined text-primary text-3xl">healing</span> Preventative Measures</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-6">Frequent episodes are often linked to specific somatic and behavioral triggers. Implementing these lifestyle changes drastically reduces occurrence probability.</p>
+        <div class="grid grid-cols-1 gap-4 mt-4">
+            <div class="p-5 bg-surface-container rounded-lg border-l-4 border-primary">
+                <p class="text-sm font-bold text-white">Strict Sleep Hygiene</p>
+                <p class="text-xs text-on-surface-variant mt-1.5 leading-relaxed">Inconsistent sleep schedules deeply disrupt REM cycles. Go to bed at your exact targeted 10:45 PM optimal window.</p>
+            </div>
+            <div class="p-5 bg-surface-container rounded-lg border-l-4 border-primary">
+                <p class="text-sm font-bold text-white">Positional Therapy</p>
+                <p class="text-xs text-on-surface-variant mt-1.5 leading-relaxed">Over 60% of episodes occur while sleeping in a supine (back) position. Train yourself to sleep strictly on your side.</p>
+            </div>
+            <div class="p-5 bg-surface-container rounded-lg border-l-4 border-primary">
+                <p class="text-sm font-bold text-white">Stress & PTSD Management</p>
+                <p class="text-xs text-on-surface-variant mt-1.5 leading-relaxed">Elevated daytime cortisol directly influences nocturnal parasomnias. Utilize the 4-7-8 breathing exercises suggested in your AI Insights.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest w-full py-12 px-10">
+    <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 pt-12 border-t border-surface-container-high">
+      <div class="text-xl font-bold tracking-tighter text-white font-headline">Sleep Tracker Device</div>
+      <p class="text-[#46483a] text-xs font-bold uppercase tracking-widest mt-4">© 2024 Sleep Tracker Device. Editorial Sleep Science.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // UI link styling
+        document.querySelectorAll('.nav-link').forEach(l => {
+          l.classList.remove('border-[#c1d172]', 'text-[#c1d172]');
+          l.classList.add('border-transparent', 'text-[#b4bf76]', 'opacity-70');
+        });
+        e.target.classList.remove('border-transparent', 'text-[#b4bf76]', 'opacity-70');
+        e.target.classList.add('border-[#c1d172]', 'text-[#c1d172]');
+
+        // Route switching
+        const targetId = e.target.getAttribute('data-target');
+        document.querySelectorAll('main').forEach(m => m.style.display = 'none');
+        document.getElementById(targetId).style.display = 'block';
+        window.scrollTo(0,0);
+      });
+    });
+  </script>
+</body>
+</html>
